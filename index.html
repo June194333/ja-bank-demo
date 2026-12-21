@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#087b57">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="JAバンク+＋">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>JAバンク+＋｜デモ</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#263b42;background:#f4f7f8}
+*{box-sizing:border-box}body{margin:0;padding:0 0 calc(78px + env(safe-area-inset-bottom));}
+header{padding:20px 20px 14px;background:#fff;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:20px;color:#087b57;letter-spacing:-.5px}.demo{font-size:10px;font-weight:800;color:#9a4c00;background:#fff0d8;border:1px solid #f0c78e;border-radius:20px;padding:5px 9px}
+.accountbar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#fff;color:#087b57;font-weight:700}
+.accountbar span{background:#f3f8f6;border-radius:30px;padding:12px 18px}
+main{max-width:600px;margin:auto;padding:16px 16px 24px}
+.balance{background:linear-gradient(135deg,#0c986e,#087b57 65%,#0a8b69);color:#fff;border-radius:22px;padding:22px 20px 18px;box-shadow:0 12px 28px #0a765025;position:relative;overflow:hidden}
+.balance:after{content:"";position:absolute;width:130%;height:85px;border:2px solid #ffffff20;border-radius:50%;left:-15%;top:70px;transform:rotate(8deg)}
+.branch{font-size:17px;font-weight:750;position:relative;z-index:1}.acct{font-size:13px;opacity:.9;margin-top:12px;position:relative;z-index:1}
+.amountline{display:flex;align-items:center;gap:10px;margin:22px 0 24px;position:relative;z-index:1}.amount{font-size:clamp(28px,8vw,42px);font-weight:500;letter-spacing:-1px}.yen{font-size:20px}
+.cardfoot{display:flex;justify-content:space-between;align-items:center;font-size:13px;position:relative;z-index:1}.cardfoot button{color:white}
+.demo-note{font-size:11px;color:#6a777b;text-align:center;margin:10px 0 18px}
+.alert{background:#fff5f5;color:#b83232;border:1px solid #f5dede;border-radius:13px;padding:15px;font-weight:700;margin:16px 0}
+.stage{background:#fff;border:1px solid #e4e9eb;border-radius:14px;padding:16px;margin:16px 0;color:#455960}
+.stage strong{color:#087b57}.stage small{display:block;margin-top:9px;color:#7a898e}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.tile{border:0;border-radius:14px;background:#fff;min-height:100px;padding:14px 6px;color:#40555c;font:inherit;font-weight:650;box-shadow:0 2px 10px #173b4408}
+.tile .ico{display:block;font-size:26px;color:#087b57;margin-bottom:8px}.tile:active,.nav button:active{background:#eaf5f0}
+.panel{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 12px #173b4408}
+.panel h2{font-size:17px;margin:0 0 12px;color:#24454a}
+.tx{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #edf0f1;font-size:14px}.tx:last-child{border:0}.tx small{display:block;color:#839095;margin-top:4px}.plus{color:#087b57;font-weight:750}.minus{color:#34474c;font-weight:750}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.action{border:1px solid #cbded5;background:#f4faf7;color:#087b57;border-radius:22px;padding:9px 13px;font-weight:700}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid #e6ebed;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.nav button{border:0;background:transparent;color:#819399;font:inherit;font-size:11px;font-weight:650;padding:5px}.nav b{display:block;font-size:22px;margin-bottom:2px}.nav button.active{color:#087b57}
+.view{display:none}.view.active{display:block}
+button{cursor:pointer} .subtle{font-size:12px;color:#718087;line-height:1.6}
+.modalback{display:none;position:fixed;inset:0;background:#10252a66;z-index:10;align-items:end}.modalback.show{display:flex}.modal{background:#fff;border-radius:20px 20px 0 0;padding:22px;width:100%;max-height:80vh;overflow:auto}.modal h2{margin-top:0}.modal input{width:100%;padding:13px;border:1px solid #cbd6d9;border-radius:10px;font-size:18px;margin:8px 0 12px}.primary{background:#087b57;color:white;border:0;border-radius:10px;padding:12px 18px;font-weight:750}
+</style>
+</head>
+<body>
+<header><div class="brand">◢ JAバンク+＋</div><span class="demo">DEMO / 非公式</span></header>
+<div class="accountbar"><span>JAふじ伊豆　⌁</span><span>JA追加　＋</span></div>
+<main>
+<section id="home" class="view active">
+ <div class="balance">
+  <div class="branch">納米里支店（デモ）</div><div class="acct">普通　0042260</div>
+  <div class="amountline"><span style="font-size:24px">◉</span><span class="amount" id="balance">1,312,219</span><span class="yen">円</span></div>
+  <div class="cardfoot"><span>⟳　12/21 18:40 時点</span><button onclick="showView('history')">入出金明細　›</button></div>
+ </div>
+ <div class="demo-note">これは架空データを使った非公式デモアプリです</div>
+ <div class="alert">ⓘ　デモ専用のお知らせ　›</div>
+ <div class="stage">JAバンク優遇情報　｜　ステージ <strong>2</strong>　ご案内 ›<small>提携ATM入出金手数料無料回数：残り 2 回（サンプル）</small></div>
+ <div class="grid">
+  <button class="tile" onclick="showView('accounts')"><span class="ico">▤</span>口座一覧</button>
+  <button class="tile" onclick="showView('savings')"><span class="ico">♧</span>定期貯金</button>
+  <button class="tile" onclick="showView('services')"><span class="ico">▣</span>請求書払い</button>
+  <button class="tile" onclick="showView('services')"><span class="ico">▤</span>カードローン</button>
+  <button class="tile" onclick="showView('services')"><span class="ico">♙</span>ワンタイムパスワード</button>
+  <button class="tile" onclick="showView('services')"><span class="ico">▧</span>JAバンクアプリ</button>
+ </div>
+ <div class="panel"><h2>残高の調整（デモ）</h2><div class="actions"><button class="action" onclick="adjust(1000000)">＋100万円</button><button class="action" onclick="adjust(10000)">＋1万円</button><button class="action" onclick="adjust(-10000)">−1万円</button><button class="action" onclick="resetBalance()">初期値に戻す</button></div><p class="subtle">ここで変更した金額はこのデモ内だけに保存されます。</p></div>
+</section>
+<section id="history" class="view">
+ <div class="panel"><h2>入出金明細</h2><p class="subtle">すべてサンプルの取引履歴です。</p><div id="transactions"></div><button class="action" onclick="addTransaction()">サンプル入金を追加</button></div>
+</section>
+<section id="accounts" class="view"><div class="panel"><h2>口座一覧</h2><div class="tx"><span>普通預金<small>納米里支店　0042260</small></span><b id="accountBalance">1,312,219円</b></div><p class="subtle">デモ口座は1口座のみ表示しています。</p></div></section>
+<section id="savings" class="view"><div class="panel"><h2>定期貯金</h2><p>定期貯金サービス（デモ）</p><p class="subtle">商品情報やお申し込みは実際には行えません。</p></div></section>
+<section id="services" class="view"><div class="panel"><h2>各種サービス</h2><div class="tx"><span>請求書払い</span><span>デモ表示 ›</span></div><div class="tx"><span>カードローン</span><span>デモ表示 ›</span></div><div class="tx"><span>ワンタイムパスワード</span><span>デモ表示 ›</span></div><div class="tx"><span>お知らせ</span><span>デモ表示 ›</span></div></div></section>
+<section id="settings" class="view"><div class="panel"><h2>設定</h2><div class="tx"><span>アプリ情報</span><span>JAバンク+＋ DEMO</span></div><div class="tx"><span>データ</span><button class="action" onclick="resetBalance()">残高を初期化</button></div><p class="subtle">このアプリは非公式のデモであり、JAバンクとは関係ありません。</p></div></section>
+</main>
+<nav class="nav">
+ <button class="active" data-view="home" onclick="showView('home',this)"><b>⌂</b>ホーム</button>
+ <button data-view="history" onclick="showView('history',this)"><b>⇄</b>振込・振替</button>
+ <button data-view="services" onclick="showView('services',this)"><b>▦</b>メニュー</button>
+ <button data-view="settings" onclick="showView('settings',this)"><b>⚙</b>設定</button>
+</nav>
+<script>
+const initial=1312219;
+let balance=Number(localStorage.getItem('demoBalance')||initial);
+let txs=JSON.parse(localStorage.getItem('demoTxs')||'null')||[
+ {date:'12/21 15:20',name:'給与（サンプル）',amount:220000},
+ {date:'12/20 10:05',name:'コンビニ（サンプル）',amount:-1280},
+ {date:'12/18 09:30',name:'振込（サンプル）',amount:50000},
+ {date:'12/15 18:42',name:'買い物（サンプル）',amount:-3980}
+];
+function yen(n){return Math.max(0,n).toLocaleString('ja-JP')}
+function render(){document.getElementById('balance').textContent=yen(balance);document.getElementById('accountBalance').textContent=yen(balance)+'円';document.getElementById('transactions').innerHTML=txs.map(t=>`<div class="tx"><span>${t.name}<small>${t.date}</small></span><b class="${t.amount>=0?'plus':'minus'}">${t.amount>=0?'+':''}${t.amount.toLocaleString('ja-JP')}円</b></div>`).join('');}
+function save(){localStorage.setItem('demoBalance',balance);localStorage.setItem('demoTxs',JSON.stringify(txs));render()}
+function adjust(n){balance=Math.max(0,balance+n);save()}
+function resetBalance(){balance=initial;save()}
+function addTransaction(){const n=5000;balance+=n;txs.unshift({date:'12/21 18:40',name:'デモ入金',amount:n});save()}
+function showView(id,button){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(button&&button.dataset.view)button.classList.add('active');window.scrollTo(0,0)}
+render();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>
